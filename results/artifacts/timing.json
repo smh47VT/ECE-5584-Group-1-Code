@@ -1,0 +1,53 @@
+{
+  "physics": {
+    "fit_s": 0.4875970999710262,
+    "score_us_per_row_test_familiar": 1.1891637233420975,
+    "score_us_per_row_test_unseen": 1.277615293587008
+  },
+  "iforest": {
+    "fit_s": 0.5843066999223083,
+    "score_us_per_row_test_familiar": 11.74820920940762,
+    "score_us_per_row_test_unseen": 9.854051804175576
+  },
+  "pca": {
+    "fit_s": 0.5589672999922186,
+    "n_components": 5,
+    "score_us_per_row_test_familiar": 2.1528234842484,
+    "score_us_per_row_test_unseen": 2.5856772622169726
+  },
+  "ocsvm": {
+    "fit_s": 0.45568020013161004,
+    "score_us_per_row_test_familiar": 15.590505470975215,
+    "score_us_per_row_test_unseen": 15.57076154404831
+  },
+  "lof": {
+    "fit_s": 0.7651853000279516,
+    "score_us_per_row_test_familiar": 29.175559958356555,
+    "score_us_per_row_test_unseen": 27.54585415337987
+  },
+  "dae": {
+    "fit_s": 6.7107504000887275,
+    "score_us_per_row_test_familiar": 1.3180123630052318,
+    "score_us_per_row_test_unseen": 1.263602688450083
+  },
+  "gru_ae": {
+    "fit_s": 91.61292600003071,
+    "score_us_per_row_test_familiar": 19.378113155472263,
+    "score_us_per_row_test_unseen": 19.720704829815713
+  },
+  "gnn_ae": {
+    "fit_s": 6.2397517000790685,
+    "score_us_per_row_test_familiar": 1.7676063902967505,
+    "score_us_per_row_test_unseen": 1.8482303873915247
+  },
+  "rf": {
+    "fit_s": 22.544202800141647,
+    "score_us_per_row_test_familiar": 28.706361991523423,
+    "score_us_per_row_test_unseen": 29.223758040253088
+  },
+  "hgb": {
+    "fit_s": 5.797173299826682,
+    "score_us_per_row_test_familiar": 2.125573959921247,
+    "score_us_per_row_test_unseen": 2.4653859409902013
+  }
+}

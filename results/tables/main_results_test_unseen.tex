@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\small
+\caption{Detector performance on test unseen (thresholds at 1\% FPR on calibration).}
+\label{tab:main_test_unseen}
+\begin{tabular}{lrrrrrrr}
+\toprule
+detector & recall & fpr & precision & f1 & auc & event\_detection & median\_delay\_s \\
+\midrule
+physics & 0.922 & 0.003 & 0.991 & 0.955 & 0.958 & 0.994 & 0.010 \\
+iforest & 0.037 & 0.000 & 1.000 & 0.072 & 0.644 & 0.051 & 0.010 \\
+pca & 0.470 & 0.000 & 0.999 & 0.640 & 0.859 & 0.555 & 0.010 \\
+ocsvm & 0.335 & 0.001 & 0.993 & 0.501 & 0.708 & 0.517 & 0.010 \\
+lof & 0.568 & 0.001 & 0.997 & 0.723 & 0.877 & 0.759 & 0.010 \\
+dae & 0.309 & 0.009 & 0.923 & 0.463 & 0.820 & 0.410 & 0.010 \\
+gru\_ae & 0.416 & 0.003 & 0.932 & 0.575 & 0.889 & 0.569 & 0.010 \\
+gnn\_ae & 0.367 & 0.017 & 0.907 & 0.523 & 0.745 & 0.566 & 0.010 \\
+rf & 0.766 & 0.001 & 0.997 & 0.866 & 0.956 & 0.873 & 0.010 \\
+hgb & 0.598 & 0.004 & 0.987 & 0.745 & 0.869 & 0.762 & 0.010 \\
+physics+pca & 0.919 & 0.001 & 0.998 & 0.957 & 0.958 & 0.993 & 0.010 \\
+physics+hgb & 0.919 & 0.003 & 0.994 & 0.955 & 0.958 & 0.996 & 0.010 \\
+pca+hgb & 0.735 & 0.002 & 0.995 & 0.846 & 0.931 & 0.863 & 0.010 \\
+layered & 0.916 & 0.001 & 0.997 & 0.955 & 0.958 & 0.990 & 0.010 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\small
+\caption{Row-level recall by attack type (test familiar).}
+\label{tab:type_test_familiar}
+\begin{tabular}{lrrrrrr}
+\toprule
+detector & meter\_p9 & meter\_full & bus9\_local & line\_flow & network\_stealthy & replay \\
+\midrule
+physics & 1.00 & 1.00 & 1.00 & 1.00 & 0.64 & 0.00 \\
+iforest & 0.01 & 0.01 & 0.01 & 0.01 & 0.21 & 0.00 \\
+pca & 0.44 & 0.57 & 0.64 & 0.78 & 0.01 & 0.00 \\
+ocsvm & 0.23 & 0.33 & 0.47 & 0.60 & 0.17 & 0.00 \\
+lof & 0.45 & 0.54 & 0.68 & 0.83 & 0.22 & 0.00 \\
+dae & 0.15 & 0.29 & 0.43 & 0.60 & 0.12 & 0.00 \\
+gru\_ae & 0.29 & 0.42 & 0.57 & 0.65 & 0.24 & 0.05 \\
+gnn\_ae & 0.36 & 0.37 & 0.57 & 0.45 & 0.10 & 0.00 \\
+rf & 0.91 & 0.95 & 0.96 & 0.75 & 0.18 & 0.00 \\
+hgb & 0.93 & 0.94 & 0.93 & 0.08 & 0.16 & 0.01 \\
+physics+pca & 1.00 & 1.00 & 1.00 & 1.00 & 0.62 & 0.00 \\
+physics+hgb & 1.00 & 1.00 & 1.00 & 1.00 & 0.63 & 0.01 \\
+pca+hgb & 0.92 & 0.93 & 0.92 & 0.77 & 0.14 & 0.01 \\
+layered & 1.00 & 1.00 & 1.00 & 1.00 & 0.61 & 0.01 \\
+\bottomrule
+\end{tabular}
+\end{table}

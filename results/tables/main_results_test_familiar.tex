@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\small
+\caption{Detector performance on test familiar (thresholds at 1\% FPR on calibration).}
+\label{tab:main_test_familiar}
+\begin{tabular}{lrrrrrrr}
+\toprule
+detector & recall & fpr & precision & f1 & auc & event\_detection & median\_delay\_s \\
+\midrule
+physics & 0.921 & 0.010 & 0.972 & 0.946 & 0.958 & 0.994 & 0.010 \\
+iforest & 0.051 & 0.014 & 0.611 & 0.094 & 0.576 & 0.102 & 0.020 \\
+pca & 0.481 & 0.006 & 0.971 & 0.644 & 0.841 & 0.599 & 0.010 \\
+ocsvm & 0.359 & 0.018 & 0.895 & 0.513 & 0.699 & 0.578 & 0.010 \\
+lof & 0.538 & 0.017 & 0.935 & 0.683 & 0.851 & 0.786 & 0.010 \\
+dae & 0.316 & 0.010 & 0.919 & 0.470 & 0.823 & 0.412 & 0.010 \\
+gru\_ae & 0.430 & 0.008 & 0.905 & 0.583 & 0.853 & 0.630 & 0.010 \\
+gnn\_ae & 0.368 & 0.020 & 0.901 & 0.522 & 0.751 & 0.555 & 0.010 \\
+rf & 0.741 & 0.016 & 0.952 & 0.833 & 0.931 & 0.898 & 0.010 \\
+hgb & 0.602 & 0.014 & 0.956 & 0.739 & 0.843 & 0.811 & 0.010 \\
+physics+pca & 0.918 & 0.006 & 0.984 & 0.950 & 0.958 & 0.994 & 0.010 \\
+physics+hgb & 0.918 & 0.009 & 0.978 & 0.947 & 0.957 & 0.998 & 0.010 \\
+pca+hgb & 0.727 & 0.011 & 0.968 & 0.830 & 0.908 & 0.875 & 0.010 \\
+layered & 0.916 & 0.010 & 0.975 & 0.944 & 0.957 & 0.998 & 0.010 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,94 @@
+# Experiment configuration. Every script reads this file; change values here, not in code.
+seed: 5584
+
+paths:
+  dataset_root: IEEE14_112_dataset          # extracted PSCAD archive (see README "Data")
+  processed: data/processed                 # parquet cache written by prepare_data.py
+  results: results                          # tables, figures, scores
+
+data:
+  startup_cutoff_s: 2.0      # rows before this are PSCAD initialisation transients; dropped everywhere
+  expected_runs: 112
+  expected_rows_per_run: 3101
+  sample_period_s: 0.01
+  sealed_profiles: [NW05, NW06]   # manifest: "reserved for the sealed evaluation"; used only with --sealed
+  # Workload family of each profile, from README_IEEE14_112_short.txt (the manifest has no family column).
+  families:
+    reinforcement_learning: [NW01, NW02, NR01, NR02, CAL01, CAL02, NW05, NR09]
+    text_generation: [NW03, NW04, NR03, CAL03, CAL04, NW06, NR10]
+    image_captioning: [NR04, NR05, NR06, NR07, NR08, NR11, NR12]
+    feature_forecasting: [NF01, NR13, NR14]
+    image_classification: [NF02, NR15, NR16]
+
+attacks:
+  window_s: 1.5              # length of one attack window
+  gap_s: 1.0                 # benign gap between consecutive windows in an attacked copy
+  first_start_s: 2.5         # first window starts after the start-up cutoff
+  jitter_s: 0.5              # random extra delay before each window
+  pulse_period_s: 0.4        # pulse shape: on for half a period, off for the other half
+  replay_lag_s: [3.0, 10.0]  # replay copies a segment recorded this many seconds earlier
+  sizes: [0.01, 0.02, 0.05, 0.10, 0.20, 0.50]   # fraction of the true bus-9 load
+  directions: [over, under]
+  shapes: [step, ramp, pulse]
+  types: [meter_p9, meter_full, bus9_local, line_flow, network_stealthy, replay]
+  # "Common" attacks the supervised models are trained on. Everything else is unseen at training time.
+  train:
+    types: [meter_p9, meter_full, bus9_local]
+    shapes: [step, ramp]
+    sizes: [0.05, 0.10, 0.20, 0.50]
+    directions: [over, under]
+  copies_per_run:
+    train: 2                 # attacked copies of every fit run
+    eval: 3                  # attacked copies of every evaluation run
+
+detectors:
+  target_fpr: 0.01           # every detector is thresholded at this FPR on benign calibration rows
+  # Strides must NOT be multiples of 5: the raw V/I channels carry a 5-sample (50 ms) RMS
+  # ripple, and a stride of 5 always samples the same ripple phase (aliasing).
+  train_stride: 3            # use every 3rd row (30 ms) to fit ML models
+  eval_stride: 2             # evaluate every 2nd row (20 ms)
+  isolation_forest:
+    n_estimators: 200
+    max_samples: 4096
+  pca:
+    explained_variance: 0.999
+  # Benign-only models ported from Junaid's notebooks. Kernel, neighbour and neural models
+  # are fitted on a random sample of benign fit rows (their cost grows fast with n).
+  one_class_svm:
+    nu: 0.01
+    gamma: scale
+    max_fit_rows: 20000
+  local_outlier_factor:
+    n_neighbors: 20
+    max_fit_rows: 20000
+  dense_autoencoder:
+    hidden: [128, 64, 32]
+    latent: 16
+    epochs: 30
+    batch_size: 512
+    lr: 0.001
+    max_fit_rows: 20000
+  gru_autoencoder:
+    sequence_length: 20        # 20 x 10 ms = 200 ms window, scored at its last sample
+    hidden: 64
+    epochs: 30
+    batch_size: 128
+    lr: 0.001
+    max_fit_windows: 20000
+  graph_autoencoder:
+    hidden: [32, 16]           # two graph-convolution layers
+    latent: 32
+    epochs: 30
+    batch_size: 256
+    lr: 0.001
+    max_fit_rows: 20000
+  random_forest:
+    n_estimators: 200
+    min_samples_leaf: 2
+  hist_gbt:
+    max_iter: 300
+    learning_rate: 0.1
+    max_leaf_nodes: 31
+  # Layered system: alarm if ANY component alarms; each component gets target_fpr / n_components.
+  layered:
+    components: [physics, pca, hgb]
